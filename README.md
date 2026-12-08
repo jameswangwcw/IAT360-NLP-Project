@@ -4,7 +4,7 @@
 
 IAT 360 · Team 5 · Option 2
 
-Ask a question about base CATAN or classic Monopoly and get a short ruling that cites the rulebook page or section. Players select the game before asking so the search stays within the right rulebook.
+Ask a question about base CATAN or adapted UK Monopoly and get a short ruling that cites the rulebook page or section. Players select the game before asking so the search stays within the right rulebook.
 
 ## Getting started
 
@@ -19,6 +19,26 @@ Ask a question about base CATAN or classic Monopoly and get a short ruling that 
 - Use Llama 3.2 3B Instruct to generate a short ruling with the retrieved passage’s page and section. Ask for clarification if the game is unclear or ask the player to switch if they name a different game. Decline off-topic questions and questions without enough rulebook evidence. [Model card](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct)
 - Write and verify 120 questions (30 per team member) spanning common rules, edge cases, unanswerable questions, and adversarial prompts. Compare the same model with and without retrieval. Grade each answer as correct, partially correct, or incorrect, check whether cited pages or sections match the answer key, and flag any ruling the rulebook fails to support.
 - Check how wording and language affect answers. Check publisher terms before sharing extracted rulebook text. Keep credentials in Colab Secrets and document how player questions are received, cleaned, and stored in each deployment.
+
+## Repository structure and configurations
+
+| Path | Role |
+| --- | --- |
+| `board_game_rules_referee.ipynb` and the two root rulebook exports | Default Colab implementation with base CATAN and adapted UK Monopoly. |
+| `evaluation/` | Question sets, evaluator, archived results, retrieval diagnostics, evidence crosswalk, regression tests, and private Colab experiment recipes. |
+| `experiments/kelvin/` | Structured preprocessing notebook and separate annotated CATAN and US Monopoly inputs in this local integration. |
+
+The default notebook follows the Week 2 RAG approach. It indexes sentence chunks with MiniLM, searches the selected game, and uses five-sentence chunks, top three retrieval, a 0.35 generation similarity floor, and the original Llama 3.2 3B Instruct prompt and citation renderer. The Q010 routing correction keeps a CATAN question about the Monopoly development card in CATAN. Use the two root exports with this notebook. The original archive and experiment controls retain their historical settings, including the old router where called for.
+
+Kelvin's `board_game_rules_referee_structured_us_monopoly.ipynb` expects its annotated files in the separate Drive `rulebooks_v2` folder or at an edited `data_dir`. It includes section paths, rule types, page ranges and glossaries. It compares 80-, 120-, and 200-word chunk targets and defaults to 120. Its glossary query expansion, variant and strategy instructions, and citation rendering run only in that notebook. Its Monopoly data uses Hasbro US 00009, including optional Speed Die rules. Its mortgage/rent rule differs from the adapted UK edition, so use edition-specific references. Keep the structured exports and generated indexes private pending verified redistribution permission.
+
+The retrieval comparison uses unexpanded queries and fixed ranking settings to isolate the corpus comparison. The private Colab recipes retain the original controls, corrected router, and candidate evidence-first prompt for comparison. Input hashes and reproduction details are recorded in the evaluation handoff. [Evaluation guide](evaluation/README.md) · [Technical handoff](evaluation/kelvin_handoff.md)
+
+## Findings and remaining work
+
+The four-case GPU diagnostic recorded zero correct rulings. Q010 reached generation after the routing fix, but the model still abstained with verified evidence. Structured CATAN improved top-three evidence sufficiency from 21/42 to 26/42 in the reviewed development cases, with three regressions. The six shared-rule Monopoly cases cannot establish edition equivalence. The independent evidence review, real A–E GPU comparison, integrated configuration validation, and holdout run remain pending.
+
+Kelvin should confirm redistribution permission for the structured exports and provide the preparation steps for the annotated inputs. If the team adopts structured preprocessing for both default games, prepare an adapted UK Monopoly export or define a separately labeled US configuration with its own answer key and citations.
 
 ## Course references
 
