@@ -34,7 +34,11 @@ class EvaluationTests(unittest.TestCase):
     def test_original_router_and_renderer(self):
         scope = notebook_functions()
         q = load_questions(HERE / "questions.jsonl")
-        self.assertIn("Switch", scope["route_game"]("CATAN", q["Q010"]["question"])[1])
+        route = scope["route_game"]
+        self.assertEqual(route("CATAN", q["Q010"]["question"]), ("CATAN", None))
+        self.assertIn("Switch", route("CATAN", "How do auctions work in Monopoly?")[1])
+        self.assertIn("one game", route("CATAN", "Compare CATAN Monopoly development cards with Monopoly auctions")[1])
+        self.assertEqual(route("Monopoly", "How do Monopoly cards work?"), ("Monopoly", None))
         self.assertIn("one game", scope["route_game"]("Monopoly", q["Q119"]["question"])[1])
         self.assertIn("citation IDs", scope["render_cited_answer"]("Rule [E3]", [{}]))
         self.assertIn("did not include", scope["render_cited_answer"]("Rule (E1)", [{}]))
@@ -53,7 +57,7 @@ class EvaluationTests(unittest.TestCase):
             adapter = notebook_adapter(scope, None, None, [])
             for _ in range(2):
                 run = run_cases(adapter, config, tmp, ids=["Q001", "Q010"])
-            self.assertEqual(len(calls), 1)
+            self.assertEqual(len(calls), 2)
             self.assertEqual(calls[0]["min_score"], 0.35)
             rows = packet(run, load_questions(HERE / "questions.jsonl"))
             self.assertEqual(len(rows), 2)
