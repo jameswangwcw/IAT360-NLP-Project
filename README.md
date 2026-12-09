@@ -6,6 +6,8 @@ IAT 360 · Team 5 · Option 2
 
 A board game rules referee for **base CATAN** and **classic Parker Brothers Monopoly**. It retrieves relevant passages from the included structured rulebook text files, ranks them with sentence embeddings, and can use Llama 3.2 1B Instruct to produce a short ruling with source citations.
 
+**Link to deployed app: https://huggingface.co/spaces/kka27/board-game-rules-referee**
+
 ## How it works
 
 1. The notebook reads rulebook files containing `SECTION`, `GLOSSARY`, and corpus metadata blocks.
