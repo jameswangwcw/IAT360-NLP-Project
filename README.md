@@ -4,17 +4,7 @@
 
 IAT 360 · Team 5 · Option 2
 
-A Colab-based rules assistant for **base CATAN** and **classic Parker Brothers Monopoly**. It retrieves relevant passages from the included structured rulebook exports, ranks them with sentence embeddings, and can use Llama 3.2 1B Instruct to produce a short ruling with source citations.
-
-## Repository contents
-
-| File | Purpose |
-| --- | --- |
-| [`board_game_rules_referee.ipynb`](board_game_rules_referee.ipynb) | Main Colab notebook: rulebook parsing, chunking, retrieval, answer generation, and evaluation. |
-| [`Catan_Base_Rulebook.txt`](Catan_Base_Rulebook.txt) | Structured text export for base CATAN, 5th English-language edition. |
-| [`Monopoly_Rulebook.txt`](Monopoly_Rulebook.txt) | Structured text export for Parker Brothers classic Monopoly rules, including optional Speed Die sections. |
-| [`README.md`](README.md) | Project documentation. |
-| [`.gitattributes`](.gitattributes) | Git/LFS attributes configuration. |
+A board game rules referee for **base CATAN** and **classic Parker Brothers Monopoly**. It retrieves relevant passages from the included structured rulebook text files, ranks them with sentence embeddings, and can use Llama 3.2 1B Instruct to produce a short ruling with source citations.
 
 ## How it works
 
@@ -27,32 +17,6 @@ A Colab-based rules assistant for **base CATAN** and **classic Parker Brothers M
 7. The answer generator can abstain, ask for clarification, or refuse unsupported citations.
 
 The default chunk size is **120 words**, and the generation relevance threshold is initially set to **0.35**.
-
-## Run in Colab
-
-1. Open the notebook with the Colab badge above.
-2. Mount Google Drive.
-3. In the notebook's `data_dir`, place or create the rulebook exports at:
-
-   ```text
-   My Drive/IAT 360 Project Files/NLP project/rulebooks_v2/
-   ```
-
-   Both `Catan_Base_Rulebook.txt` and `Monopoly_Rulebook.txt` must use their exact filenames.
-
-4. Run the notebook from top to bottom. It will produce 125 passages at the 120-word setting: 91 CATAN chunks and 34 Monopoly chunks.
-5. Set `LOAD_GENERATION_MODEL = False` for a retrieval-only preview.
-
-### Llama generation
-
-For generated rulings:
-
-- Enable a CUDA GPU runtime in Colab.
-- Request access to `meta-llama/Llama-3.2-1B-Instruct` on Hugging Face.
-- Add a Hugging Face token named `HF_TOKEN` to Colab Secrets.
-- Set `LOAD_GENERATION_MODEL = True`.
-
-The notebook loads the gated model as `meta-llama/Llama-3.2-1B-Instruct` in float16. Keep credentials in Colab Secrets rather than committing them to the repository.
 
 ## Search and answer features
 
@@ -70,7 +34,7 @@ The notebook can export the active search index and glossaries into the same Goo
 - `index_120.json`
 - `glossary.json`
 
-These exported assets contain passage text, page and section metadata, embeddings, and game-specific glossary aliases. They are useful for separating retrieval from generation or deploying the search index in another application.
+These exported assets contain passage text, page and section metadata, embeddings, and game-specific glossary aliases. They are useful for separating retrieval from generation or deploying the search index for a deployed app.
 
 ## Evaluation
 
